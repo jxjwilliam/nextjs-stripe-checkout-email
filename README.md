@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Stripe Integration Walkthrough
 
-## Getting Started
+I have successfully created a Next.js application with Stripe Checkout integration.
 
-First, run the development server:
+## Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Before running the app, you must configure your Stripe API keys.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+1. Rename `.env.example` to `.env.local` (or create it).
+2. Add your keys from the Stripe Dashboard:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+   ```env
+   NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...
+   STRIPE_SECRET_KEY=sk_test_...
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Running the App
 
-## Learn More
+1. Start the development server:
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   npm run dev
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Testing Payments
 
-## Deploy on Vercel
+1. Click the **Pay Now** button on the homepage.
+2. You will be redirected to a Stripe-hosted checkout page.
+3. Use a Stripe Test Card (e.g., `4242 4242 4242 4242`) to complete the payment.
+4. After payment, you will be redirected back to the homepage with a **Success** message.
+5. If you cancel, you will see a **Canceled** message.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Code Overview
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **`app/page.tsx`**: Homepage with the payment button and status messages.
+- **`components/CheckoutButton.tsx`**: Client-side component that triggers the checkout session.
+- **`app/api/checkout_sessions/route.ts`**: API route that creates the Stripe Checkout Session.
