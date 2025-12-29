@@ -1,4 +1,5 @@
 import CheckoutButton from '@/components/CheckoutButton';
+import PaymentStatusChecker from '@/components/PaymentStatusChecker';
 
 export default async function Home({
   searchParams,
@@ -8,6 +9,7 @@ export default async function Home({
   const params = await searchParams;
   const success = params.success;
   const canceled = params.canceled;
+  const sessionId = typeof params.session_id === 'string' ? params.session_id : null;
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center p-24 bg-gray-50">
@@ -30,9 +32,14 @@ export default async function Home({
           </div>
         )}
 
+        {/* Check payment status and send email notification */}
+        {success && sessionId && (
+          <PaymentStatusChecker sessionId={sessionId} />
+        )}
+
         <div className="bg-white p-8 rounded-lg shadow-md text-center">
           <p className="text-lg text-gray-700 mb-6">
-            Click the button below to make a payment of $10.00 to the company account.
+            Click the button below to make a payment of $10.00 CAD to the company account.
           </p>
           <CheckoutButton />
         </div>
